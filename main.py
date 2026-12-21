@@ -1,6 +1,6 @@
-from pprint import pprint 
-
 import requests
+
+from pprint import pprint 
 
 word = input("Word: ")
 r = requests.get(f"https://api.dictionaryapi.dev/api/v2/entries/en/{word}")
@@ -13,6 +13,9 @@ data = r.json()
 # print([data]["phonetic"])
 # print([data]["meanings"][0]) 
 
-print(data[0]["word"])
-print(data[0]["phonetic"])
-print(data[0]["meanings"][0]["definitions"][0]["definition"])
+if r.status_code != 200:
+    print("Word Not Found!!")
+else:
+    print(data[0]["word"])
+    print(data[0]["phonetic"])
+    print(data[0]["meanings"][0]["definitions"][0]["definition"])
