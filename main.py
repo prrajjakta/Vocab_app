@@ -17,7 +17,5 @@ while True:
             print(data[0].get("phonetic", "No Phonetic Available!"))
             print(data[0]["meanings"][0]["definitions"][0]["definition"])
 
-    except requests.exceptions.ConnectionError:
-        print("Please connect to the internet.")
-    except requests.exceptions.Timeout:
-        print("The request timed out. Please try again.")
+    except requests.exceptions.RequestException:
+        print("Network error: could not reach the dictionary server")
