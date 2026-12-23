@@ -8,7 +8,7 @@ while True:
         continue
 
     try:
-        r = requests.get(f"https://api.dictionaryapi.dev/api/v2/entries/en/{word}")
+        r = requests.get(f"https://api.dictionaryapi.dev/api/v2/entries/en/{word}", timeout=5)
         if r.status_code != 200:
             print("Word Not Found!!")
         else:
@@ -19,3 +19,5 @@ while True:
 
     except requests.exceptions.ConnectionError:
         print("Please connect to the internet.")
+    except requests.exceptions.Timeout:
+        print("The request timed out. Please try again.")
