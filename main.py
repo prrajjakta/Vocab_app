@@ -1,4 +1,7 @@
 import requests
+import json
+
+
 
 while True:
     word = input("Enter a word (or say 'stop'): ").strip().lower()
