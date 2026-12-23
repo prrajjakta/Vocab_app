@@ -14,8 +14,8 @@ while True:
         else:
             data = r.json() 
             print(data[0]["word"])
-            print(data[0]["phonetic"])
+            print(data[0].get("phonetic", "No Phonetic Available!"))
             print(data[0]["meanings"][0]["definitions"][0]["definition"])
 
     except requests.exceptions.ConnectionError:
-        print("Please connect to internet")
+        print("Please connect to the internet.")
